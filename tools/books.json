@@ -287,5 +287,48 @@
   "about": "Heavens Keys, Book One, is a fantasy novel by independent author Samantha Mullins. It follows Meagan, a young woman whose eighteenth birthday changes everything she thought she knew about her life, and introduces ancient magic, unfamiliar realms, powerful beings and an ancient prophecy that connects five individuals. The story is the start of a wider universe of interconnected realms that Samantha is continuing to develop.",
   "bio": "Samantha Mullins is an independent fantasy author based in Denver, Colorado. Through Heavens Keys and the wider series she is developing, she invites readers into a world where supernatural beings, ancient mysteries and personal destinies intertwine.",
   "why": "Samantha hopes readers will connect with the characters, feel the emotional weight of their experiences and find themes of strength, resilience, friendship, love and the choices people make when life takes an unexpected direction."
+ },
+ {
+  "slug": "agalin-the-chronomandate",
+  "title": "AGALIN: The Chronomandate",
+  "author": "S. Otaivites",
+  "authorSlug": "s-otaivites",
+  "genre": "Epic Fantasy",
+  "buy": "https://www.amazon.com/dp/B0HDKHVV6H",
+  "retailer": "Amazon",
+  "cover": "assets/img/covers/agalin-the-chronomandate.jpg",
+  "thumb": "assets/img/covers/agalin-the-chronomandate-thumb.jpg",
+  "w": 1024,
+  "h": 1536,
+  "publisher": "",
+  "alt": "AGALIN: The Chronomandate (Book One) by S. Otaivites, book cover.",
+  "subgenres": [
+   "Science Fantasy",
+   "Philosophical Fantasy",
+   "Mythology-Inspired Fantasy"
+  ],
+  "about": "AGALIN: The Chronomandate is an epic science-fantasy novel exploring time, immortality, wisdom, and the freedom to choose. It follows Arvist, a twelve-year-old orphan who can hear the past of others but cannot uncover his own. When the Chronomantian arrives from a collapsing future to harvest the immortality of an ancient race, Arvist becomes entangled in a conflict far beyond his understanding. As ancient covenants begin to fracture, he must confront questions of identity, destiny, and what wisdom truly means. At its heart, AGALIN asks whether we are defined by the past, ruled by the future, or shaped by the choices we make in the present.",
+  "synopsis": [
+   "Twelve-year-old Arvist cannot remember who he is. Yet when he touches people and objects, he can hear echoes of their past. His search for identity draws him into a conflict older—and far more dangerous—than himself.",
+   "From a collapsed future comes the Chronomantian, a mysterious being seeking to harvest immortality from the Etherians, an ancient race bound by a covenant of non-interference. As that covenant is tested, Alania, an heir to the Etherians’ legacy, must confront the cost of protecting it. Meanwhile, the Kaljayan Codex and its seven riddles point toward a wisdom that cannot simply be taken or taught: it must be lived.",
+   "Caught between a past that remembers and a future that demands, Arvist begins to discover that neither memory nor destiny alone can determine who he becomes. AGALIN: The Chronomandate blends epic fantasy, speculative science, and philosophical questions about identity, mortality, wisdom, and the power of choice in the present."
+  ],
+  "tagline": "A boy who hears the past. A messenger from a dying future. A mysterious codex holding wisdom the future cannot steal.",
+  "themes": [
+   {
+    "title": "The Past, the Future, and the Freedom of the Present",
+    "text": "The past shapes us, and the future influences what we hope or fear. Yet neither must completely determine our lives. AGALIN explores the freedom to choose in the present, even when memory and expectation pull us in different directions."
+   },
+   {
+    "title": "Immortality Without Wisdom",
+    "text": "If humanity could overcome death, would it necessarily grow wiser? Through the conflict between ancient immortals and a visitor from a dying future, AGALIN questions whether endless existence without understanding might become a burden rather than a blessing."
+   },
+   {
+    "title": "Identity, Memory, and the Courage to Choose",
+    "text": "How much of who we are depends on what we remember? Through Arvist, who hears the past of others but cannot uncover his own, AGALIN explores belonging, self-understanding, and the courage to choose even when the truth about oneself remains uncertain."
+   }
+  ],
+  "bio": "S. Otaivites is the pen name of Suchart Otaivites, a Thai author and creator of AGALIN, an epic fantasy series blending mythology, speculative science, and Eastern philosophy. He holds a PhD in Interpersonal Communication from Ohio University and has worked in banking, marketing, human resources, consulting, and entrepreneurship. His writing journey began unexpectedly in November 2025 during a period of personal and professional change. Drawing on a lifelong imagination and reflections on identity, time, and human existence, he published his debut novel, AGALIN: The Chronomandate, in August 2026. He continues to run a bakery business in Thailand while pursuing a new chapter as an independent author.",
+  "why": ""
  }
 ]

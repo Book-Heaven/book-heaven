@@ -8,7 +8,7 @@ import json, os, re, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://book-heaven.pages.dev/"
 TODAY = "2026-11-28"          # default sitemap <lastmod>
-CHANGED_ON = {p: "2026-12-08" for p in ("", "books/", "authors/", "editorial/", "authors/samantha-mullins/", "books/heavens-keys/")}
+CHANGED_ON = {p: "2026-12-08" for p in ("", "books/", "authors/", "editorial/", "authors/samantha-mullins/", "books/heavens-keys/", "authors/s-otaivites/", "books/agalin-the-chronomandate/")}
 SPOTLIGHTS = {
     "phil-matarese": {"published": "2026-11-27", "book": "growing-up-pentecostal-a-memoir", "tag": "MEMOIR",
         "title": "Phil Matarese Author Spotlight | Book Heaven",
@@ -23,8 +23,16 @@ SPOTLIGHTS = {
         "desc": "Author spotlight: independent fantasy author Samantha Mullins on Heavens Keys, her writing journey and the universe she is building.",
         "blurb": "Today, Samantha is the independent author behind Heavens Keys, a fantasy novel that introduces readers to a much larger universe filled with supernatural beings, ancient magic, interconnected realms and an unfolding prophecy.",
         "sameAs": "https://samanthamullinsfantasy.wordpress.com/"},
+    "s-otaivites": {"published": "2026-12-08", "book": "agalin-the-chronomandate", "tag": "EPIC FANTASY",
+        "title": "S. Otaivites Author Feature | Book Heaven",
+        "headline": "S. Otaivites and AGALIN: The Chronomandate",
+        "h1": "S. Otaivites and AGALIN: The Chronomandate",
+        "desc": "Author feature: S. Otaivites on AGALIN: The Chronomandate, his writing journey and the Christmas Beyond Time story behind the song.",
+        "blurb": "S. Otaivites is the pen name of Suchart Otaivites, a Thai author and creator of AGALIN, an epic fantasy series blending mythology, speculative science, and Eastern philosophy.",
+        "alt": "Suchart Otaivites", "photo": "assets/img/authors/s-otaivites.png",
+        "sameAs": ["https://linktr.ee/S.Otaivites", "https://www.youtube.com/@AgalinSeries", "https://www.tiktok.com/@sotaivites", "https://sotaivites.substack.com"]},
 }
-HOME_EXTRA = ["heavens-keys"]  # books added to the homepage shelf after the first HOME_COUNT
+HOME_EXTRA = ["heavens-keys", "agalin-the-chronomandate"]  # books added to the homepage shelf after the first HOME_COUNT
 COLS = ["#3b5d3a", "#8a2f2f", "#2f4a6b", "#b5762e", "#4a3a5e", "#2e5e5a", "#7a3b52"]
 HOME_COUNT = 13               # books shown on the homepage shelf
 
@@ -56,6 +64,8 @@ def has_bio(books):
 def calt(b): return b.get("alt") or f'{b["title"]} by {b["author"]}, book cover'
 def rel(b): return "noopener sponsored" if b["retailer"] in ("Amazon", "Barnes & Noble") else "noopener"
 
+def thumb(b): return b.get("thumb") or b["cover"]
+
 def dims(b): return f' width="{b["w"]}" height="{b["h"]}"' if b.get("w") else ""
 
 ORG = {"@type": "Organization", "@id": SITE + "#organization", "name": "Book Heaven", "url": SITE,
@@ -75,7 +85,7 @@ def people(b):
 
 def book_ld(b):
     d = {"@type": "Book", "@id": SITE + f"books/{b['slug']}/#book", "name": b["title"], "url": SITE + f"books/{b['slug']}/",
-         "author": people(b), "genre": b["genre"], "image": absolute(b["cover"])}
+         "author": people(b), "genre": ([b["genre"]] + b["subgenres"]) if b.get("subgenres") else b["genre"], "image": absolute(b["cover"])}
     if b["about"]: d["description"] = b["about"]
     if b["publisher"]: d["publisher"] = {"@type": "Organization", "name": b["publisher"]}
     return d
@@ -171,7 +181,7 @@ def page(path, title, desc, body, r, *, ld=(), crumbs=(), image=None, og_type="w
 
 def tile(b, i, r, lazy=True):
     return (f'<a class="bk" href="{r}books/{b["slug"]}/" data-genre="{e(b["genre"].lower())}" data-search="{e((b["title"] + " " + b["author"]).lower())}">'
-            f'<div class="cover" style="background:{COLS[i % 7]};padding:0;overflow:hidden"><img src="{e(local(b["cover"], r))}" alt="{e(calt(b))}"{dims(b)}'
+            f'<div class="cover" style="background:{COLS[i % 7]};padding:0;overflow:hidden"><img src="{e(local(thumb(b), r))}" alt="{e(calt(b))}"{dims(b)}'
             f'{" loading=\"lazy\"" if lazy else ""} style="width:100%;height:100%;object-fit:cover"></div><small>{e(b["title"])}<br>{e(b["author"])}<br>{e(b["genre"])}</small></a>')
 
 def head(eyebrow, h1, lead):
@@ -195,7 +205,7 @@ def build():
     # ---------- home
     shelf = BOOKS[:HOME_COUNT] + [by[x] for x in HOME_EXTRA]
     bks = "".join(tile(b, i, "") for i, b in enumerate(shelf))
-    def art_img(b): return f'<div class="sp"><img src="{e(b["cover"])}" alt="{e(b.get("alt") or b["title"] + " book cover")}"{dims(b)} loading="lazy"></div>'
+    def art_img(b): return f'<div class="sp"><img src="{e(thumb(b))}" alt="{e(b.get("alt") or b["title"] + " book cover")}"{dims(b)} loading="lazy"></div>'
     arts = ""
     for sl, sp in SPOTLIGHTS.items():
         sb = by[sp["book"]]
@@ -240,9 +250,10 @@ def build():
                 f'<span class="tag">{e(b["genre"])}</span><h1 class="serif" style="margin-top:12px">{e(b["title"])}</h1><p class="meta" style="font-size:15px">by <a href="{r}authors/{b["authorSlug"]}/">{e(b["author"])}</a></p>'
                 + (f'<p class="meta">Publisher: {e(b["publisher"])}</p>' if b["publisher"] else "") +
                 f'<div style="margin:18px 0 0"><a class="btn" href="{b["buy"]}" target="_blank" rel="{rel(b)}">{e(label)}</a></div>'
-                + section("Genre", "Genre", f'<p>{e(b["genre"])}</p>') + section("The book", "About the book", para(b["about"]))
+                + section("Genre", "Genre", f'<p>{e(b["genre"])}</p>' + (f'<p class="meta">Subgenres: {e(" · ".join(b["subgenres"]))}</p>' if b.get("subgenres") else "")) + section("The book", "About the book", para(b["about"]))
+                + (section("Synopsis", "Synopsis", "".join(f"<p>{e(t)}</p>" for t in b["synopsis"]) + (f'<p><em>{e(b["tagline"])}</em></p>' if b.get("tagline") else "")) if b.get("synopsis") else "")
                 + section("The author", "About the author", (f'<p>{e(b["bio"])}</p>' if b["bio"] else none) + profile)
-                + section("Why it matters", "Why the book matters", para(b["why"])) + last + "</div></div></div>")
+                + (section("Themes", "Key themes", "".join(f'<p><strong>{e(t["title"])}</strong></p><p>{e(t["text"])}</p>' for t in b["themes"])) if b.get("themes") else section("Why it matters", "Why the book matters", para(b["why"]))) + last + "</div></div></div>")
         desc = b["about"] or f'{b["title"]} by {b["author"]}: {b["genre"].lower()}. {b["why"]} See the book page and retailer link on Book Heaven.'
         short = b["title"] if len(b["title"]) <= 45 else b["title"].split(":")[0]
         add(f"books/{b['slug']}/", f"{short} by {b['author']} | Book Heaven", clip(desc), body, r,
@@ -271,6 +282,8 @@ def build():
             headline, desc = info["headline"], info["desc"]
             person = {**people(b)[0], "@id": SITE + path + "#person", "description": b["bio"]}
             if info.get("sameAs"): person["sameAs"] = info["sameAs"]
+            if info.get("alt"): person["alternateName"] = info["alt"]
+            if info.get("photo"): person["image"] = absolute(info["photo"])
             art = {"@type": "Article", "headline": headline, "description": desc, "image": absolute(bk["cover"]),
                    "datePublished": info["published"], "dateModified": CHANGED_ON.get(path, TODAY), "mainEntityOfPage": SITE + path,
                    "author": {"@id": SITE + "#organization"}, "publisher": {"@id": SITE + "#organization"},
