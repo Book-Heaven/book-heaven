@@ -7,8 +7,24 @@ import json, os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://book-heaven.pages.dev/"
-TODAY = "2026-11-28"          # sitemap <lastmod>; update when content changes
-SPOTLIGHTS = {"phil-matarese": {"published": "2026-11-27", "book": "growing-up-pentecostal-a-memoir"}}
+TODAY = "2026-11-28"          # default sitemap <lastmod>
+CHANGED_ON = {p: "2026-12-08" for p in ("", "books/", "authors/", "editorial/", "authors/samantha-mullins/", "books/heavens-keys/")}
+SPOTLIGHTS = {
+    "phil-matarese": {"published": "2026-11-27", "book": "growing-up-pentecostal-a-memoir", "tag": "MEMOIR",
+        "title": "Phil Matarese Author Spotlight | Book Heaven",
+        "headline": "Phil Matarese: Exploring Faith, Reflection, and Growing Up Pentecostal",
+        "h1": "Phil Matarese: Exploring Faith, Reflection, and <em>Growing Up Pentecostal</em>",
+        "desc": "Author spotlight: Phil Matarese on Growing Up Pentecostal: A Memoir, writing with honesty and respect, and examining what we believe.",
+        "blurb": "An honest journey through childhood faith, spiritual discovery, and the courage to examine what we believe."},
+    "samantha-mullins": {"published": "2026-12-08", "book": "heavens-keys", "tag": "FANTASY",
+        "title": "Samantha Mullins Author Spotlight | Book Heaven",
+        "headline": "Samantha Mullins: Building a Universe of Magic, Mystery and Possibility Through Heavens Keys",
+        "h1": "Samantha Mullins: Building a Universe of Magic, Mystery and Possibility Through Heavens Keys",
+        "desc": "Author spotlight: independent fantasy author Samantha Mullins on Heavens Keys, her writing journey and the universe she is building.",
+        "blurb": "Today, Samantha is the independent author behind Heavens Keys, a fantasy novel that introduces readers to a much larger universe filled with supernatural beings, ancient magic, interconnected realms and an unfolding prophecy.",
+        "sameAs": "https://samanthamullinsfantasy.wordpress.com/"},
+}
+HOME_EXTRA = ["heavens-keys"]  # books added to the homepage shelf after the first HOME_COUNT
 COLS = ["#3b5d3a", "#8a2f2f", "#2f4a6b", "#b5762e", "#4a3a5e", "#2e5e5a", "#7a3b52"]
 HOME_COUNT = 13               # books shown on the homepage shelf
 
@@ -36,6 +52,9 @@ for b in BOOKS: AUTHORS.setdefault(b["authorSlug"], []).append(b)
 def has_bio(books):
     bio = books[0]["bio"]
     return bool(bio) and "coming soon" not in bio and "does not provide" not in bio
+
+def calt(b): return b.get("alt") or f'{b["title"]} by {b["author"]}, book cover'
+def rel(b): return "noopener sponsored" if b["retailer"] in ("Amazon", "Barnes & Noble") else "noopener"
 
 def dims(b): return f' width="{b["w"]}" height="{b["h"]}"' if b.get("w") else ""
 
@@ -152,7 +171,7 @@ def page(path, title, desc, body, r, *, ld=(), crumbs=(), image=None, og_type="w
 
 def tile(b, i, r, lazy=True):
     return (f'<a class="bk" href="{r}books/{b["slug"]}/" data-genre="{e(b["genre"].lower())}" data-search="{e((b["title"] + " " + b["author"]).lower())}">'
-            f'<div class="cover" style="background:{COLS[i % 7]};padding:0;overflow:hidden"><img src="{e(local(b["cover"], r))}" alt="{e(b["title"])} by {e(b["author"])}, book cover"{dims(b)}'
+            f'<div class="cover" style="background:{COLS[i % 7]};padding:0;overflow:hidden"><img src="{e(local(b["cover"], r))}" alt="{e(calt(b))}"{dims(b)}'
             f'{" loading=\"lazy\"" if lazy else ""} style="width:100%;height:100%;object-fit:cover"></div><small>{e(b["title"])}<br>{e(b["author"])}<br>{e(b["genre"])}</small></a>')
 
 def head(eyebrow, h1, lead):
@@ -174,13 +193,15 @@ def build():
 
     by = {b["slug"]: b for b in BOOKS}
     # ---------- home
-    shelf = BOOKS[:HOME_COUNT]
+    shelf = BOOKS[:HOME_COUNT] + [by[x] for x in HOME_EXTRA]
     bks = "".join(tile(b, i, "") for i, b in enumerate(shelf))
-    phil = by["growing-up-pentecostal-a-memoir"]
-    def art_img(b): return f'<div class="sp"><img src="{e(b["cover"])}" alt="{e(b["title"])} book cover"{dims(b)} loading="lazy"></div>'
-    arts = (f'<article class="art"><a href="authors/phil-matarese/">{art_img(phil)}</a><p class="eyebrow">SPOTLIGHT &middot; MEMOIR</p><h3><a href="authors/phil-matarese/">Phil Matarese</a></h3>'
-            '<p>An honest journey through childhood faith, spiritual discovery, and the courage to examine what we believe.</p><p class="meta"><a class="link" href="authors/phil-matarese/">Read the full feature &rarr;</a></p>'
-            f'<p class="meta"><a class="link" href="books/{phil["slug"]}/">View the book &rarr;</a></p></article>')
+    def art_img(b): return f'<div class="sp"><img src="{e(b["cover"])}" alt="{e(b.get("alt") or b["title"] + " book cover")}"{dims(b)} loading="lazy"></div>'
+    arts = ""
+    for sl, sp in SPOTLIGHTS.items():
+        sb = by[sp["book"]]
+        arts += (f'<article class="art"><a href="authors/{sl}/">{art_img(sb)}</a><p class="eyebrow">SPOTLIGHT &middot; {sp["tag"]}</p><h3><a href="authors/{sl}/">{e(sb["author"])}</a></h3>'
+                 f'<p>{e(sp["blurb"])}</p><p class="meta"><a class="link" href="authors/{sl}/">Read the full feature &rarr;</a></p>'
+                 f'<p class="meta"><a class="link" href="books/{sb["slug"]}/">View the book &rarr;</a></p></article>')
     for b in shelf[:6]:
         arts += (f'<article class="art">{art_img(b)}<p class="eyebrow">SPOTLIGHT &middot; {e(b["genre"].upper())}</p><h3><a href="books/{b["slug"]}/">{e(b["title"])}</a></h3>'
                  f'<p>By {e(b["author"])}. A {e(b["genre"].lower())} pick from our shelf.</p><p class="meta"><a class="link" href="{b["buy"]}" target="_blank" rel="noopener sponsored">Discover the Book &rarr;</a></p></article>')
@@ -211,14 +232,14 @@ def build():
     for b in BOOKS:
         none = f'<p>The full details for this book are on its {b["retailer"]} page. Use the retailer button above.</p>'
         para = lambda t: f"<p>{e(t)}</p>" if t else none
-        label = "Get it at Barnes & Noble" if b["retailer"] == "Barnes & Noble" else "Get it on Amazon"
+        label = {"Barnes & Noble": "Get it at Barnes & Noble", "Official website": "View the book on the author’s website"}.get(b["retailer"], "Get it on Amazon")
         profile = f'<p><a class="link" href="{r}authors/{b["authorSlug"]}/">More about {e(b["author"])} &rarr;</a></p>'
         last = (section("Author spotlight", "Meet the author", f'<p><a class="link" href="{r}authors/{b["authorSlug"]}/">Read the full author spotlight &rarr;</a></p>')
                 if b["authorSlug"] in SPOTLIGHTS else section("Conversation", "Related interview", "<p>Coming soon.</p>"))
-        body = (f'<div class="wrap"><a class="back" href="{r}books/">&larr; All books</a><div class="det"><aside><img class="big" src="{e(local(b["cover"], r))}" alt="{e(b["title"])} by {e(b["author"])}, book cover"{dims(b)} fetchpriority="high"></aside><div>'
+        body = (f'<div class="wrap"><a class="back" href="{r}books/">&larr; All books</a><div class="det"><aside><img class="big" src="{e(local(b["cover"], r))}" alt="{e(calt(b))}"{dims(b)} fetchpriority="high"></aside><div>'
                 f'<span class="tag">{e(b["genre"])}</span><h1 class="serif" style="margin-top:12px">{e(b["title"])}</h1><p class="meta" style="font-size:15px">by <a href="{r}authors/{b["authorSlug"]}/">{e(b["author"])}</a></p>'
                 + (f'<p class="meta">Publisher: {e(b["publisher"])}</p>' if b["publisher"] else "") +
-                f'<div style="margin:18px 0 0"><a class="btn" href="{b["buy"]}" target="_blank" rel="noopener sponsored">{e(label)}</a></div>'
+                f'<div style="margin:18px 0 0"><a class="btn" href="{b["buy"]}" target="_blank" rel="{rel(b)}">{e(label)}</a></div>'
                 + section("Genre", "Genre", f'<p>{e(b["genre"])}</p>') + section("The book", "About the book", para(b["about"]))
                 + section("The author", "About the author", (f'<p>{e(b["bio"])}</p>' if b["bio"] else none) + profile)
                 + section("Why it matters", "Why the book matters", para(b["why"])) + last + "</div></div></div>")
@@ -247,14 +268,14 @@ def build():
         crumbs = [("Authors", "authors/"), (name, path)]
         if slug in SPOTLIGHTS:
             info = SPOTLIGHTS[slug]; bk = by[info["book"]]
-            headline = f"{name}: Exploring Faith, Reflection, and {bk['title'].split(':')[0]}"
-            desc = "Author spotlight: Phil Matarese on Growing Up Pentecostal: A Memoir, writing with honesty and respect, and examining what we believe."
+            headline, desc = info["headline"], info["desc"]
             person = {**people(b)[0], "@id": SITE + path + "#person", "description": b["bio"]}
+            if info.get("sameAs"): person["sameAs"] = info["sameAs"]
             art = {"@type": "Article", "headline": headline, "description": desc, "image": absolute(bk["cover"]),
-                   "datePublished": info["published"], "dateModified": TODAY, "mainEntityOfPage": SITE + path,
+                   "datePublished": info["published"], "dateModified": CHANGED_ON.get(path, TODAY), "mainEntityOfPage": SITE + path,
                    "author": {"@id": SITE + "#organization"}, "publisher": {"@id": SITE + "#organization"},
                    "about": [{"@id": SITE + path + "#person"}, {"@id": SITE + f"books/{bk['slug']}/#book"}]}
-            add(path, "Phil Matarese Author Spotlight | Book Heaven", desc, fragment(slug, r), r, crumbs=crumbs, current="authors/",
+            add(path, info["title"], desc, fragment(slug, r), r, crumbs=crumbs, current="authors/",
                 image=bk["cover"], og_type="article", ld=[person, art, book_ld(bk)])
             continue
         bio = f"<p>{e(b['bio'])}</p>" if b["bio"] else "<p>An author biography is coming soon.</p>"
@@ -289,8 +310,10 @@ def build():
         '<div class="wrap">' + head("A LITTLE CLARITY", "Frequently asked questions", "For readers and authors.") +
         f'<div class="faq" style="margin:24px 0 72px">{qa}</div></div>', r, crumbs=[("FAQ", "faq/")],
         ld=[{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a.replace(" above this FAQ section", " on our homepage"))}} for q, a in FAQ]}])
-    phil_row = (f'<div class="arow"><p class="eyebrow">AUTHOR SPOTLIGHT &middot; MEMOIR</p><h2 class="serif"><a href="{r}authors/phil-matarese/">Phil Matarese: Exploring Faith, Reflection, and <em>Growing Up Pentecostal</em></a></h2>'
-                f'<p>An honest journey through childhood faith, spiritual discovery, and the courage to examine what we believe.</p><p class="meta"><a class="link" href="{r}authors/phil-matarese/">Read the full feature &rarr;</a></p></div>')
+    phil_row = "".join(
+        f'<div class="arow"><p class="eyebrow">AUTHOR SPOTLIGHT &middot; {sp["tag"]}</p><h2 class="serif"><a href="{r}authors/{sl}/">{sp["h1"]}</a></h2>'
+        f'<p>{e(sp["blurb"])}</p><p class="meta"><a class="link" href="{r}authors/{sl}/">Read the full feature &rarr;</a></p></div>'
+        for sl, sp in SPOTLIGHTS.items())
     add("editorial/", "Editorial: Author Spotlights & Book Features | Book Heaven",
         "Read Book Heaven’s editorial features and author spotlights about books, writing journeys and the stories behind them.",
         '<div class="wrap">' + head("EDITORIAL", "Author spotlights and book features", "Stories about books and the people who write them.") +
@@ -301,7 +324,7 @@ def build():
          '<p style="margin-top:20px"><a class="btn" href="/books/">Browse books</a> <a class="link" href="/" style="margin-left:14px">Home</a></p></div>',
          "/", index=False)
 
-    urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in indexed)
+    urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{CHANGED_ON.get(p, TODAY)}</lastmod></url>\n" for p in indexed)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}sitemap.xml\n")
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=86400\n\n/tools/*\n  X-Robots-Tag: noindex\n")
