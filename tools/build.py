@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://book-heaven.pages.dev/"
 TODAY = "2026-11-28"          # default sitemap <lastmod>
 CHANGED_ON = {p: "2026-12-08" for p in ("", "books/", "authors/", "editorial/", "authors/samantha-mullins/", "books/heavens-keys/", "authors/s-otaivites/", "books/agalin-the-chronomandate/")}
+CHANGED_ON.update({p: "2026-12-12" for p in ("", "books/", "authors/", "editorial/", "authors/brice-davis/", "books/rise-anyway/")})
 SPOTLIGHTS = {
     "phil-matarese": {"published": "2026-11-27", "book": "growing-up-pentecostal-a-memoir", "tag": "MEMOIR",
         "title": "Phil Matarese Author Spotlight | Book Heaven",
@@ -31,8 +32,15 @@ SPOTLIGHTS = {
         "blurb": "S. Otaivites is the pen name of Suchart Otaivites, a Thai author and creator of AGALIN, an epic fantasy series blending mythology, speculative science, and Eastern philosophy.",
         "alt": "Suchart Otaivites", "photo": "assets/img/authors/s-otaivites.png",
         "sameAs": ["https://linktr.ee/S.Otaivites", "https://www.youtube.com/@AgalinSeries", "https://www.tiktok.com/@sotaivites", "https://sotaivites.substack.com"]},
+    "brice-davis": {"published": "2026-12-12", "book": "rise-anyway", "tag": "MEMOIR",
+        "title": "Brice Davis Author Spotlight | Book Heaven",
+        "headline": "Brice Davis: The Courage to Rise Anyway — A Story of Survival, Fatherhood, and Becoming",
+        "h1": "Brice Davis: The Courage to Rise Anyway — A Story of Survival, Fatherhood, and Becoming",
+        "desc": "Author spotlight: Brice Davis on Rise Anyway, a memoir of cancer, single fatherhood, men's mental health and rebuilding a life.",
+        "blurb": "A single father from Xenia, Ohio, on surviving cancer, carrying struggles in silence, and continuing to show up.",
+        "sameAs": ["https://www.TheBriceDavis.com"]},
 }
-HOME_EXTRA = ["heavens-keys", "agalin-the-chronomandate"]  # books added to the homepage shelf after the first HOME_COUNT
+HOME_EXTRA = ["heavens-keys", "agalin-the-chronomandate", "rise-anyway"]  # books added to the homepage shelf after the first HOME_COUNT
 COLS = ["#3b5d3a", "#8a2f2f", "#2f4a6b", "#b5762e", "#4a3a5e", "#2e5e5a", "#7a3b52"]
 HOME_COUNT = 13               # books shown on the homepage shelf
 

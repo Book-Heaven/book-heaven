@@ -330,5 +330,52 @@
   ],
   "bio": "S. Otaivites is the pen name of Suchart Otaivites, a Thai author and creator of AGALIN, an epic fantasy series blending mythology, speculative science, and Eastern philosophy. He holds a PhD in Interpersonal Communication from Ohio University and has worked in banking, marketing, human resources, consulting, and entrepreneurship. His writing journey began unexpectedly in November 2025 during a period of personal and professional change. Drawing on a lifelong imagination and reflections on identity, time, and human existence, he published his debut novel, AGALIN: The Chronomandate, in August 2026. He continues to run a bakery business in Thailand while pursuing a new chapter as an independent author.",
   "why": ""
+ },
+ {
+  "slug": "rise-anyway",
+  "title": "Rise Anyway: A Memoir of Survival, Fatherhood, and Becoming",
+  "author": "Brice Davis",
+  "authorSlug": "brice-davis",
+  "genre": "Memoir",
+  "buy": "https://www.amazon.com/dp/B0GZS543J7",
+  "retailer": "Amazon",
+  "cover": "assets/img/covers/rise-anyway.jpg",
+  "thumb": "assets/img/covers/rise-anyway-thumb.jpg",
+  "w": 1000,
+  "h": 1500,
+  "publisher": "",
+  "alt": "Rise Anyway: A Memoir of Survival, Fatherhood, and Becoming by Brice Davis, book cover.",
+  "subgenres": [
+   "Memoir",
+   "Health and Resilience",
+   "Fatherhood"
+  ],
+  "about": "Rise Anyway: A Memoir of Survival, Fatherhood, and Becoming is a deeply personal account of navigating cancer, anxiety, single fatherhood, and the uncertainty of rebuilding a life changed by adversity. Through hospital rooms, courtrooms, and the quiet struggles that often go unseen, Brice Davis explores what it means to continue showing up when life becomes overwhelming.",
+  "synopsis": [
+   "Rise Anyway is a deeply personal account of navigating cancer, anxiety, single fatherhood, and the uncertainty of rebuilding a life changed by adversity.",
+   "Through hospital rooms, courtrooms, and the quiet struggles that often go unseen, Brice Davis explores what it means to continue showing up when life becomes overwhelming.",
+   "Rather than presenting an idealized story of overcoming hardship, the memoir offers an honest look at survival, vulnerability, responsibility, and perseverance."
+  ],
+  "tagline": "You don't have to feel strong to keep going.",
+  "themes": [
+   {
+    "title": "Surviving cancer while navigating fatherhood",
+    "text": "The memoir follows a life of treatment and recovery that continued alongside the daily responsibility of raising a child."
+   },
+   {
+    "title": "Men's mental health",
+    "text": "It looks at the struggles, including anxiety, that are so often carried in silence."
+   },
+   {
+    "title": "Being a present and dedicated father",
+    "text": "Showing up, even when life becomes overwhelming, runs through the book."
+   },
+   {
+    "title": "Rebuilding identity through adversity",
+    "text": "The book explores the uncertainty of rebuilding a life changed by hardship, and of becoming someone new."
+   }
+  ],
+  "bio": "Brice Davis is an American author, cultural commentator, digital creator, and single father from Xenia, Ohio. Diagnosed with multiple myeloma at the age of 31, Davis underwent chemotherapy and a stem cell transplant while navigating fatherhood, mental health challenges, and a custody battle.",
+  "why": ""
  }
 ]
