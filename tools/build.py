@@ -348,7 +348,7 @@ def build():
     urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{CHANGED_ON.get(p, TODAY)}</lastmod></url>\n" for p in indexed)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}sitemap.xml\n")
-    write("_headers", "/assets/*\n  Cache-Control: public, max-age=86400\n\n/tools/*\n  X-Robots-Tag: noindex\n")
+    write("_headers", "/\n  Cache-Control: public, max-age=0, must-revalidate\n\n/index.html\n  Cache-Control: public, max-age=0, must-revalidate\n\n/assets/*\n  Cache-Control: public, max-age=86400\n\n/tools/*\n  X-Robots-Tag: noindex\n")
     print(len(indexed), "indexable pages built")
 
 if __name__ == "__main__": build()
