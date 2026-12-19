@@ -158,6 +158,8 @@ def page(path, title, desc, body, r, *, ld=(), crumbs=(), image=None, og_type="w
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <script>try{{var t=localStorage.getItem("bh-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZQ9BHY87S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","G-JZQ9BHY87S");</script>
 <script type="application/ld+json">{data}</script>
 </head>
 <body>
