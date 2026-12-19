@@ -42,6 +42,12 @@ SPOTLIGHTS = {
 }
 HOME_EXTRA = ["heavens-keys", "agalin-the-chronomandate", "rise-anyway"]  # books added to the homepage shelf after the first HOME_COUNT
 COLS = ["#3b5d3a", "#8a2f2f", "#2f4a6b", "#b5762e", "#4a3a5e", "#2e5e5a", "#7a3b52"]
+HOME_VIEWS = {  # reader views reported by the owner's partner site (not Book Heaven analytics)
+    "the-lost-ones": 32000, "icy-control": 25456, "the-witch": 12333, "state-of-terror": 4689,
+    "1-percent-lifesteal-5": 5030, "the-long-witch-goodnight": 800, "the-naughty-list-agreement": 6890,
+    "murder-mystery-advent-calendar-the-killer-checked-in": 906, "the-collateral-heart": 1788,
+    "strangers-on-the-mountain": 8000, "the-wrong-daughter": 2000,
+    "agalin-the-chronomandate": 134, "rise-anyway": 100, "growing-up-pentecostal-a-memoir": 78}
 HOME_COUNT = 13               # books shown on the homepage shelf
 
 def read(p): return open(os.path.join(ROOT, p), encoding="utf-8").read()
@@ -189,10 +195,12 @@ def page(path, title, desc, body, r, *, ld=(), crumbs=(), image=None, og_type="w
 </html>
 ''')
 
-def tile(b, i, r, lazy=True):
+def tile(b, i, r, lazy=True, views=False):
+    n = HOME_VIEWS.get(b["slug"]) if views else None
+    vw = f'<br><span class="vw">{n:,} reader views</span>' if n else ""
     return (f'<a class="bk" href="{r}books/{b["slug"]}/" data-genre="{e(b["genre"].lower())}" data-search="{e((b["title"] + " " + b["author"]).lower())}">'
             f'<div class="cover" style="background:{COLS[i % 7]};padding:0;overflow:hidden"><img src="{e(local(thumb(b), r))}" alt="{e(calt(b))}"{dims(b)}'
-            f'{" loading=\"lazy\"" if lazy else ""} style="width:100%;height:100%;object-fit:cover"></div><small>{e(b["title"])}<br>{e(b["author"])}<br>{e(b["genre"])}</small></a>')
+            f'{" loading=\"lazy\"" if lazy else ""} style="width:100%;height:100%;object-fit:cover"></div><small>{e(b["title"])}<br>{e(b["author"])}<br>{e(b["genre"])}{vw}</small></a>')
 
 def head(eyebrow, h1, lead):
     return f'<div class="ptitle"><p class="eyebrow" style="color:var(--red)">{eyebrow}</p><h1 class="serif">{h1}</h1><p class="lead">{lead}</p></div>'
@@ -214,7 +222,7 @@ def build():
     by = {b["slug"]: b for b in BOOKS}
     # ---------- home
     shelf = BOOKS[:HOME_COUNT] + [by[x] for x in HOME_EXTRA]
-    bks = "".join(tile(b, i, "") for i, b in enumerate(shelf))
+    bks = "".join(tile(b, i, "", True, True) for i, b in enumerate(shelf))
     def art_img(b): return f'<div class="sp"><img src="{e(thumb(b))}" alt="{e(b.get("alt") or b["title"] + " book cover")}"{dims(b)} loading="lazy"></div>'
     arts = ""
     for sl, sp in SPOTLIGHTS.items():

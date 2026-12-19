@@ -360,3 +360,5 @@ input,textarea,select{background:#0d1015;color:#f4f1e9;border-color:#343b46}
 .art h3 a{color:inherit}
 .crumbs{font-size:12px;color:var(--mute);padding-top:18px}.crumbs a{text-decoration:underline}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:99;background:var(--green);color:var(--bg);padding:8px 14px;border-radius:6px}
+
+.bk .vw{color:#e0b565;font-weight:600}.vw-note{color:var(--mute);font-size:12px;margin:14px 0 0}
