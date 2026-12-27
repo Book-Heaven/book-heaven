@@ -27,14 +27,15 @@ if(r==="ok"){window.bhTrack("contact_form_submit",{page_path:location.pathname})
 else if(r==="off"){o.className="out err";o.textContent="Submissions are not switched on yet. Please check back soon."}
 else if(r==="activate"){o.className="out err";o.textContent="Please check adscalegrowth@gmail.com and confirm the FormSubmit activation email before submissions can be delivered."}
 else{o.className="out err";o.textContent="Something went wrong and your submission was not sent. Please try again."}})});
-document.querySelectorAll("form[data-news]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var i=f.querySelector("input[type=email]"),b=f.querySelector("button");
-if(!E.test(i.value.trim())){b.textContent="Check email";setTimeout(function(){b.textContent=f.className==="cf"?"Join the circle":"Subscribe"},2000);return}
-b.disabled=true;b.textContent="Sending...";
-fSend({subject:"Book Heaven newsletter signup",email:i.value.trim()},function(r){b.disabled=false;
-if(r==="ok"){window.bhTrack("newsletter_signup",{page_path:location.pathname});b.textContent="You're on the list";b.disabled=true;i.value=""}
-else if(r==="off"){b.textContent="Coming soon"}
-else if(r==="activate"){b.textContent="Check inbox to activate"}
-else{b.textContent="Try again"}})})});
+document.querySelectorAll("form[data-news]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var i=f.querySelector("input[type=email]"),b=f.querySelector("button"),s=f.querySelector(".newsletter-status"),original=f.classList.contains("cf")?"Join the circle":"Subscribe";
+if(!E.test(i.value.trim())){if(s)s.textContent="Please enter a valid email address.";return}
+b.disabled=true;b.textContent="Adding...";
+if(s)s.textContent="Submitting your subscription...";
+fSend({_subject:"New Book Heaven newsletter subscriber",email:i.value.trim()},function(r){b.disabled=false;
+if(r==="ok"){window.bhTrack("newsletter_signup",{page_path:location.pathname});b.textContent="You're subscribed";b.disabled=true;i.value="";if(s)s.textContent="Welcome to the Reading Circle. Please look out for Book Heaven updates in your inbox."}
+else if(r==="off"){b.textContent=original;if(s)s.textContent="Subscriptions are temporarily unavailable. Please try again shortly."}
+else if(r==="activate"){b.textContent=original;if(s)s.textContent="One setup step remains: confirm the FormSubmit activation email sent to adscalegrowth@gmail.com."}
+else{b.textContent=original;if(s)s.textContent="We couldn't submit your email just now. Please try again."}})})});
 (function(){var p=document.createElement("div");p.id="prog";document.body.appendChild(p);
 function u(){var h=document.documentElement.scrollHeight-innerHeight;p.style.width=(h>0?Math.min(100,scrollY/h*100):0)+"%"}
 addEventListener("scroll",u,{passive:true});u();
