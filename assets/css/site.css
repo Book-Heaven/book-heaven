@@ -362,3 +362,39 @@ input,textarea,select{background:#0d1015;color:#f4f1e9;border-color:#343b46}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:99;background:var(--green);color:var(--bg);padding:8px 14px;border-radius:6px}
 
 .bk .vw{color:#e0b565;font-weight:600}.vw-note{color:var(--mute);font-size:12px;margin:14px 0 0}
+
+
+/* Author packages: premium, high-contrast presentation */
+.author-packages{padding:76px 0;background:linear-gradient(180deg,var(--tint),var(--bg))}
+.author-packages .packages-intro{max-width:850px;margin:0 auto 34px;text-align:center}
+.author-packages .packages-intro .eyebrow{color:var(--red);font-weight:700;letter-spacing:.16em}
+.author-packages .packages-intro h2{font-size:clamp(34px,5vw,54px);margin:10px 0 18px}
+.author-packages .packages-intro h2:after{margin:14px auto 0}
+.author-packages .packages-intro p{color:var(--mute);font-size:15px;line-height:1.85;margin:12px 0}
+.author-packages .packages-intro .packages-lead{font-size:18px;color:var(--ink);font-weight:500}
+.author-packages .packages-intro h3{font-size:28px;margin:30px 0 8px;color:var(--green)}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.package-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px 24px;box-shadow:0 12px 32px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
+.package-card h3{font-size:28px;color:var(--green);margin:7px 0}
+.package-kicker{font-size:11px;letter-spacing:.15em;font-weight:700;color:var(--red)}
+.package-price{font:700 44px/1 Inter,sans-serif;color:var(--ink);margin:12px 0}
+.package-promise{font-size:17px;font-weight:700;line-height:1.45;color:var(--ink);margin:0 0 14px}
+.package-card>p:not(.package-kicker):not(.package-price):not(.package-promise){font-size:13px;color:var(--mute);line-height:1.75}
+.package-card h4{font-size:12px;text-transform:uppercase;letter-spacing:.09em;margin:20px 0 8px;color:var(--green)}
+.package-card ul{padding-left:19px;margin:0 0 20px;color:var(--ink);font-size:13px;line-height:1.65}
+.package-card li{padding:4px 0}
+.package-link{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:12px 15px;border-radius:8px;background:var(--tint);color:var(--green);font-weight:700;font-size:13px}
+.package-link span{font-size:18px}
+.package-featured{border:2px solid var(--red);background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--tint) 75%,var(--card)));box-shadow:0 20px 48px rgba(20,33,61,.16);transform:translateY(-10px)}
+.package-featured .package-price{font-size:52px;color:var(--red)}
+.package-featured .package-link{background:var(--dark);color:#f4efe0}
+.package-ribbon{position:absolute;top:0;right:0;background:var(--red);color:#fff;padding:8px 14px;border-radius:0 0 0 12px;font-size:9px;font-weight:800;letter-spacing:.1em}
+.trailer-highlight{display:flex;align-items:center;gap:12px;padding:15px;margin:8px 0 16px;border:1px solid var(--red);border-radius:12px;background:var(--bg)}
+.trailer-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-size:15px}
+.trailer-highlight strong{font-size:11px;letter-spacing:.08em;color:var(--red)}
+.trailer-highlight p{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
+.packages-note{max-width:850px;margin:30px auto 0;padding:22px 26px;border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0}
+.packages-note p{font-size:13px;color:var(--mute);line-height:1.75;margin:5px 0}
+.packages-note strong{color:var(--ink)}
+@media(max-width:900px){.package-grid{grid-template-columns:1fr 1fr}.package-featured{transform:none;grid-column:1/-1;max-width:680px;width:100%;justify-self:center}}
+@media(max-width:620px){.author-packages{padding:54px 0}.package-grid{grid-template-columns:1fr}.package-featured{grid-column:auto}.package-card{padding:24px 20px}.package-ribbon{font-size:8px}.author-packages .packages-intro{text-align:left}.author-packages .packages-intro h2:after{margin-left:0}.author-packages .packages-intro .packages-lead{font-size:16px}}
